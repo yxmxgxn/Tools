@@ -145,7 +145,14 @@
     <li><strong>Misskey</strong>: the ID format depends on the server's settings. In the format used by most servers (such as misskey.io), reading the first 8 characters as base 36 gives the milliseconds elapsed since January 1, 2000. Other formats (meid, ulid, objectid) are told apart by length and character set and calculated as well.</li>
     <li><strong>Mastodon</strong>: shift the ID right by 16 bits to get Unix time (milliseconds). Posts from before 2017 use sequential IDs and can't be calculated.</li>
   </ul>
-  The time shown is "the moment the ID was issued". For scheduled posts or posts made from a draft, it can differ slightly from the time shown on the post.<br>
+  The time shown is "the moment the ID was issued". For scheduled posts, or posts that sat in drafts before being published, it can differ from the time shown on the post.<br>
+  <ul>
+    <li><strong>X</strong>: the ID is issued when the post is published, so even scheduled posts normally match.</li>
+    <li><strong>TikTok</strong>: the ID is issued when the video is uploaded. For scheduled posts and the like, the time can be hours to days before publication (in a check of 60 TikTok posts, 4 were off, by up to about 4 days).</li>
+    <li><strong>Instagram</strong>: the time is earlier by however long it took between creating the post and publishing it (11 of the latest 100 posts were off, by up to about 12 minutes).</li>
+    <li><strong>Bluesky</strong>: the time is set by the device that created the post (all 168 posts checked matched). A post created with a specified date can differ.</li>
+    <li>For Threads, Mastodon and Misskey, how far off it can be hasn't been checked.</li>
+  </ul>
   The account name is taken as written in the URL. On X and Instagram, the same post opens even if the username part is different (Instagram rewrites the address to the correct author after it opens), so with a URL from before a rename, or a URL edited by hand, the name may not match the real author. To be sure, open the post from the link in the result and check.
 
   <h2>Notes</h2>
